@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kahoot Quiz Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+</script>
+<style>
+  body {
+    --bg-light: #f0f4f8;
+    --bg-dark: #020617;
+    --glow-color-light: rgba(56, 189, 248, 0.2);
+    --glow-color-dark: rgba(56, 189, 248, 0.3);
+    background-color: var(--bg-light);
+    overflow-y: scroll;
+  }
+  html.dark body {
+    background-color: var(--bg-dark);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(circle at 20% 20%, var(--glow-color-light), transparent 40%),
+                      radial-gradient(circle at 80% 70%, var(--glow-color-light), transparent 40%);
+    z-index: -1;
+    animation: move-glow 20s infinite alternate;
+    transition: background-image 0.5s ease-in-out;
+  }
+  html.dark body::before {
+    background-image: radial-gradient(circle at 20% 20%, var(--glow-color-dark), transparent 40%),
+                      radial-gradient(circle at 80% 70%, var(--glow-color-dark), transparent 40%);
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.2);
+  }
+
+  @keyframes move-glow {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(10vw, -10vh) scale(1.2); }
+  }
+
+  @keyframes fade-in-down {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-down {
+    animation: fade-in-down 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .will-animate-fade-in-up {
+    opacity: 0;
+    animation: fade-in-up 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+  }
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-gray-900 font-sans antialiased dark:bg-slate-950 dark:text-gray-200">
+    <div id="root"></div>
+</body>
+</html>

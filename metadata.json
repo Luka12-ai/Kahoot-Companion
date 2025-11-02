@@ -1,0 +1,5 @@
+{
+  "name": "Kahoot Quiz Companion",
+  "description": "A modern application to find answers for any public Kahoot challenge. Review answers or practice with an interactive quiz replay.",
+  "requestFramePermissions": []
+}
